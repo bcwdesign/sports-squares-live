@@ -6,6 +6,7 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import type { LiveGameState, NormalizedLiveGame, SportKey } from "./balldontlie.types";
 import { normalizeNbaScheduleGame, normalizeNflGame } from "./balldontlie.normalize";
+import { isAutomaticScoreEligible } from "./score-sync-eligibility";
 
 const NBA_BASE = "https://api.balldontlie.io/v1";
 const NFL_BASE = "https://api.balldontlie.io/nfl/v1";
@@ -295,7 +296,7 @@ async function doSync(gameId: string, source: string): Promise<SyncResult> {
   const { data: g, error: gErr } = await supabaseAdmin
     .from("games")
     .select(
-      "id, sport, external_provider, external_game_id, period, game_clock, home_score, away_score, home_team, away_team, external_home_team_id, external_away_team_id, external_home_team_name, external_away_team_name",
+      "id, sport, status, auto_sync_enabled, game_date_time, external_provider, external_game_id, period, game_clock, home_score, away_score, home_team, away_team, external_home_team_id, external_away_team_id, external_home_team_name, external_away_team_name",
     )
     .eq("id", gameId)
     .maybeSingle();
@@ -304,6 +305,9 @@ async function doSync(gameId: string, source: string): Promise<SyncResult> {
   }
   if (g.external_provider !== "balldontlie" || !g.external_game_id) {
     return { synced: false, reason: "No live provider connected." };
+  }
+  if (source !== "manual" && !isAutomaticScoreEligible(g)) {
+    return { synced: false, reason: "Automatic score checks are outside this game's active time window or disabled. Use Sync Now for a manual refresh." };
   }
 
   const sport: SportKey = (g.sport ?? "NBA").toUpperCase() === "NFL" ? "NFL" : "NBA";

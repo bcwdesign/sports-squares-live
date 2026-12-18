@@ -184,7 +184,7 @@ export const manualScoreOverride = createServerFn({ method: "POST" })
 
 export const syncGameScore = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ gameId: z.string().uuid() }))
+  .inputValidator(z.object({ gameId: z.string().uuid(), manual: z.boolean().optional() }))
   .handler(async ({ data, context }) => {
     const { supabase, userId } = context;
     const { data: gameRow } = await supabase
@@ -194,5 +194,5 @@ export const syncGameScore = createServerFn({ method: "POST" })
       .maybeSingle();
     if (!gameRow) throw new Error("Game not found.");
     if (gameRow.host_id !== userId) throw new Error("Only the host can trigger a sync.");
-    return runSync(data.gameId, "host");
+    return runSync(data.gameId, data.manual ? "manual" : "host");
   });

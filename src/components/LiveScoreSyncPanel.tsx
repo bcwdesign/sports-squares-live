@@ -88,7 +88,7 @@ export function LiveScoreSyncPanel({ game }: Props) {
   const onSyncNow = async () => {
     setSyncing(true);
     try {
-      const res = await invokeAuthed(syncGameScore, { gameId: game.id });
+      const res = await invokeAuthed(syncGameScore, { gameId: game.id, manual: true });
       if (res.synced) {
         toast.success(`Synced — ${res.home_score}-${res.away_score}`);
       } else {
