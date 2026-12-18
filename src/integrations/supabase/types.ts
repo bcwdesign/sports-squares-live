@@ -31,6 +31,7 @@ export type Database = {
           scheduled_randomization_at: string | null
           trigger_source: string
         }
+        ComputedFields: never
         Insert: {
           away_axis: number[]
           board_state_hash?: string | null
@@ -89,6 +90,7 @@ export type Database = {
           updated_at: string
           winning_square_color: string | null
         }
+        ComputedFields: never
         Insert: {
           background_color?: string
           claimed_square_color?: string | null
@@ -131,6 +133,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name: string
@@ -168,6 +171,7 @@ export type Database = {
           joined_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           display_name: string
@@ -269,6 +273,7 @@ export type Database = {
           sport: string
           status: Database["public"]["Enums"]["game_status"]
         }
+        ComputedFields: never
         Insert: {
           assignment_mode?: string
           auto_sync_enabled?: boolean
@@ -428,6 +433,7 @@ export type Database = {
           text: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name: string
@@ -462,6 +468,7 @@ export type Database = {
           id: string
           is_guest: boolean
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -500,6 +507,7 @@ export type Database = {
           winner_name: string | null
           winner_user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           age_verification_provider?: string | null
           age_verification_required?: boolean
@@ -561,6 +569,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           target_user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -590,6 +599,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           away?: string
           clock?: string
@@ -635,6 +645,7 @@ export type Database = {
           raw_payload: Json | null
           score_source: string
         }
+        ComputedFields: never
         Insert: {
           away_score?: number | null
           created_at?: string
@@ -683,6 +694,7 @@ export type Database = {
           owner_name: string | null
           row: number
         }
+        ComputedFields: never
         Insert: {
           col: number
           created_at?: string
@@ -718,6 +730,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -744,6 +757,7 @@ export type Database = {
           plan_name: string
           venue_name: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
